@@ -1,0 +1,621 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffaf8;
+    color: #59474c;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* OPENING */
+.opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fbe5e7, #fff7f0, #eee5f4);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.opening.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.opening-card {
+    max-width: 470px;
+    width: 100%;
+    padding: 55px 35px;
+    text-align: center;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid white;
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(130, 87, 105, 0.1);
+    animation: appear 1s ease;
+}
+
+.envelope {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.small-text,
+.eyebrow {
+    color: #bc8496;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.opening-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.opening-desc {
+    color: #927e82;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.opening-card button,
+.main-button,
+.surprise-button {
+    display: inline-block;
+    background: #d99aaa;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.opening-card button:hover,
+.main-button:hover,
+.surprise-button:hover {
+    background: #bd7e91;
+    transform: translateY(-3px);
+}
+
+.opening-footer {
+    display: block;
+    color: #b7a2a5;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* MAIN WEBSITE */
+#mainWebsite {
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+#mainWebsite.show {
+    display: block;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #bd8293;
+}
+
+.nav-note {
+    color: #aa9297;
+    font-size: 12px;
+}
+
+/* HERO */
+.hero {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #f9e5e8, #fff2ed, #eee6f2);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero h1 em {
+    color: #c77f94;
+}
+
+.hero-content > p {
+    max-width: 520px;
+    margin: 0 auto 30px;
+    color: #927e82;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-decoration {
+    position: absolute;
+    color: rgba(194, 125, 147, 0.3);
+    z-index: 0;
+}
+
+.decoration-one {
+    font-size: 100px;
+    left: 10%;
+    top: 15%;
+}
+
+.decoration-two {
+    font-size: 90px;
+    right: 12%;
+    bottom: 15%;
+}
+
+/* FALLING PHOTOS */
+.falling-photos {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.falling-photo {
+    position: absolute;
+    top: -180px;
+    width: 105px;
+    padding: 7px 7px 22px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    animation: photoFall linear forwards;
+}
+
+.falling-photo img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes photoFall {
+    0% {
+        transform: translateY(-100px) rotate(-15deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(12deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+/* SECTIONS */
+.section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading > span {
+    color: #c58b9b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #a18c90;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MESSAGE CARDS */
+.messages {
+    background: #fffaf8;
+}
+
+.message-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.message-card {
+    position: relative;
+    background: white;
+    border: 1px solid #f5e9e8;
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 220px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.message-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(173, 123, 137, 0.12);
+}
+
+.card-icon {
+    font-size: 27px;
+}
+
+.message-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 18px 0 10px;
+}
+
+.message-card p {
+    color: #9b898c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card-number {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    color: #f4e8e9;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+}
+
+/* QUOTE */
+.quote-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: #f6e8eb;
+}
+
+.quote-flower {
+    font-size: 35px;
+    color: #c68a9b;
+}
+
+.quote-section p {
+    max-width: 750px;
+    margin: 25px auto;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 38px);
+    font-style: italic;
+    line-height: 1.5;
+    color: #805e68;
+}
+
+.quote-author {
+    color: #b48a96;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* GALLERY */
+.gallery-section {
+    background: #fffaf8;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.polaroid {
+    width: 210px;
+    padding: 10px 10px 18px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(126, 91, 102, 0.13);
+    transition: 0.4s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) translateY(-12px) scale(1.04);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+}
+
+.polaroid p {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #a77d89;
+    margin-top: 13px;
+    font-size: 14px;
+}
+
+.rotate-left {
+    transform: rotate(-5deg);
+}
+
+.rotate-right {
+    transform: rotate(5deg);
+}
+
+/* LAST MESSAGE */
+.last-message {
+    background: linear-gradient(135deg, #f8e7e9, #f7edf3);
+}
+
+.last-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 60px 45px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 25px;
+    text-align: center;
+}
+
+.last-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.last-card > p {
+    color: #927f84;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+.surprise-button {
+    margin-top: 20px;
+}
+
+.secret-message {
+    display: none;
+    margin-top: 35px;
+    padding: 30px;
+    background: #fff6f5;
+    border-radius: 18px;
+    animation: appear 0.6s ease;
+}
+
+.secret-message.show {
+    display: block;
+}
+
+.secret-message > span {
+    font-size: 35px;
+}
+
+.secret-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.secret-message p {
+    color: #927f84;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.secret-message .secret-sign {
+    color: #c17f93;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #fffaf8;
+}
+
+footer p {
+    font-family: 'Playfair Display', serif;
+    color: #bd8293;
+    font-size: 19px;
+}
+
+footer span {
+    display: block;
+    color: #b8a5a8;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .message-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .nav-note {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .message-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        gap: 25px;
+    }
+
+    .polaroid {
+        width: 155px;
+    }
+
+    .polaroid img {
+        height: 165px;
+    }
+
+    .last-card {
+        padding: 40px 22px;
+    }
+
+    .falling-photo {
+        width: 70px;
+        padding: 5px 5px 16px;
+    }
+
+    .falling-photo img {
+        height: 70px;
+    }
+
+    .decoration-one {
+        left: 3%;
+        font-size: 65px;
+    }
+
+    .decoration-two {
+        right: 4%;
+        font-size: 60px;
+    }
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d99aaa;
+    pointer-events: none;
+    z-index: 50;
+    animation: heartFloat linear forwards;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
