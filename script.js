@@ -33,10 +33,10 @@ function openSecret() {
 const photoContainer = document.getElementById("fallingPhotos");
 
 const photoList = [
-    "img/a1.jpeg",
-    "img/a2.jpeg",
-    "img/a3.jpeg",
-    "img/a4.jpeg"
+    "a1.jpeg",
+    "a2.jpeg",
+    "a3.jpeg",
+    "a4.jpeg"
 ];
 
 let photoInterval;
